@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* =========================================================
+   FORTUNE CAFE & GRILL: design tokens
+   Pure white, coffee ink, one orange accent, real food photos.
+   Change a value here and every page follows.
+   ========================================================= */
+@theme {
+  --color-ink: #2a2422;
+  --color-soft: rgb(42 36 34 / 0.7);
+  --color-faint: rgb(42 36 34 / 0.56);
+  --color-line: rgb(42 36 34 / 0.1);
+  --color-line-strong: rgb(42 36 34 / 0.18);
+  --color-accent: #cf4f06;
+  --color-accent-soft: rgb(207 79 6 / 0.07);
+  --color-open: #48a259;
+  --color-steel: #c9c6c3;
+
+  --font-serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-script: "Parisienne", "Brush Script MT", cursive;
+
+  --text-display: clamp(54px, 9.4vw, 160px);
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.025em;
+  --text-h2: clamp(42px, 5.8vw, 92px);
+  --text-h2--line-height: 0.94;
+  --text-h2--letter-spacing: -0.02em;
+  --text-lede: clamp(17px, 1.35vw, 20px);
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 561px;
+  --breakpoint-md: 701px;
+  --breakpoint-lg: 981px;
+
+  --container-site: 1320px;
+  --spacing-pad: clamp(20px, 5vw, 72px);
+  --spacing-section: clamp(96px, 14vw, 180px);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-glide: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---------- motion ---------- */
+  --animate-turn: turn 40s linear infinite;
+  --animate-orbit: turn 16s linear infinite;
+  --animate-orbit-back: turn 16s linear infinite reverse;
+  --animate-badge: turn 14s linear infinite;
+  --animate-pop: pop 2.6s var(--ease-soft) infinite;
+  --animate-photo-row: slide-half 70s linear infinite;
+  --animate-combo-row: slide-half 46s linear infinite;
+  --animate-breeze: breeze 7s ease-in-out infinite;
+  --animate-drift: drift 16s ease-in-out infinite alternate;
+  --animate-window-light: window-light 13s ease-in-out infinite alternate;
+  --animate-live-dot: live-dot 2s infinite;
+  --animate-pin: pin-drop 1.2s var(--ease-soft) both, pin-bob 3s ease-in-out 1.2s infinite;
+  --animate-fork: fork 7s var(--ease-glide) infinite;
+  --animate-knife: knife 7s var(--ease-glide) infinite;
+  --animate-fork-clink: fork-clink 0.7s var(--ease-soft);
+  --animate-knife-clink: knife-clink 0.7s var(--ease-soft);
+
+  @keyframes turn { to { rotate: 360deg; } }
+  @keyframes slide-half { to { transform: translateX(-50%); } }
+  @keyframes pop {
+    0%, 70%, 100% { transform: scale(1); }
+    80% { transform: scale(1.22) rotate(-6deg); }
+    90% { transform: scale(0.95); }
+  }
+  /* photos sway in turn, like things on a light breeze */
+  @keyframes breeze { 50% { transform: translateY(-9px) rotate(0.5deg); } }
+  @keyframes drift {
+    from { transform: scale(1.11); }
+    to { transform: scale(1.17) translate(-1%, 0.6%); }
+  }
+  /* soft daylight moving over a photo, as if from a window */
+  @keyframes window-light {
+    from { transform: translateX(-32%) rotate(-3deg); opacity: 0.35; }
+    50% { opacity: 1; }
+    to { transform: translateX(32%) rotate(4deg); opacity: 0.45; }
+  }
+  @keyframes live-dot {
+    0% { box-shadow: 0 0 0 0 rgb(72 162 89 / 0.5); }
+    70% { box-shadow: 0 0 0 10px rgb(72 162 89 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(72 162 89 / 0); }
+  }
+  @keyframes pin-drop { from { transform: translateY(-120px); opacity: 0; } }
+  @keyframes pin-bob { 50% { transform: translateY(-10px); } }
+  @keyframes fork {
+    0%, 100% { transform: translate(-100%, -50%) rotate(-8deg); }
+    46% { transform: translate(-100%, -53%) rotate(-3deg); }
+    50% { transform: translate(-80%, -53%) rotate(14deg); }
+    56% { transform: translate(-100%, -52%) rotate(-6deg); }
+  }
+  @keyframes knife {
+    0%, 100% { transform: translate(100%, -50%) rotate(8deg); }
+    46% { transform: translate(100%, -53%) rotate(3deg); }
+    50% { transform: translate(80%, -53%) rotate(-14deg); }
+    56% { transform: translate(100%, -52%) rotate(6deg); }
+  }
+  @keyframes fork-clink { 40% { transform: translate(-60%, -54%) rotate(22deg); } }
+  @keyframes knife-clink { 40% { transform: translate(60%, -54%) rotate(-22deg); } }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply overflow-x-hidden bg-white font-sans text-base leading-[1.6] text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* plain CSS, not @apply, so that text-h2 and text-display can set their own spacing */
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.012em;
+  }
+  button { @apply cursor-pointer; }
+  ::selection { @apply bg-accent text-white; }
+  :focus-visible { @apply rounded-md outline-2 outline-offset-3 outline-accent; }
+
+  /* visitors who ask their device for less motion get a still site */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition-duration: 0.001s !important;
+      transition-delay: 0s !important;
+    }
+  }
+}
+
+/* centred page column with side padding */
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-site);
+  padding-inline: var(--spacing-pad);
+}
+/* small spaced capitals used for labels */
+@utility caps {
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
